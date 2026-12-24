@@ -1,0 +1,51 @@
+{
+  "name": "codearena",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "vercel-build": "prisma generate && prisma migrate deploy && next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:setup": "prisma migrate deploy",
+    "postinstall": "prisma generate && node scripts/copy-pyodide.mjs"
+  },
+  "dependencies": {
+    "@clerk/nextjs": "^7.15.3",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/saira": "^5.3.1",
+    "@lezer/highlight": "^1.2.5",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "@vercel/sandbox": "^5.4.1",
+    "codemirror": "^6.0.2",
+    "dotenv": "^18.0.10",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "pyodide": "^314.0.8",
+    "quickjs-emscripten": "^0.32.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "prisma": "^7.10.1",
+    "typescript": "5.9",
+    "vitest": "^5.1.2"
+  }
+}

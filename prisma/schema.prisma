@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Language {
+  JAVASCRIPT
+  PYTHON
+}
+
+enum Verdict {
+  ACCEPTED
+  WRONG_ANSWER
+  RUNTIME_ERROR
+  TIME_LIMIT
+}
+
+/// Someone who solves problems. A guest has guestKey, a signed-in person has clerkId.
+model Player {
+  id          String       @id @default(cuid())
+  clerkId     String?      @unique
+  /// SHA-256 of the cookie, so a leaked database can't be used to act as a guest.
+  guestKey    String?      @unique
+  createdAt   DateTime     @default(now())
+  submissions Submission[]
+  reviews     Review[]
+}
+
+model Submission {
+  id         String   @id @default(cuid())
+  playerId   String
+  player     Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  problem    String
+  language   Language
+  code       String
+  verdict    Verdict
+  passed     Int
+  total      Int
+  runtimeMs  Int
+  /// The first test that failed: input, expected and actual, or the error text.
+  firstFail  Json?
+  ipHash     String
+  createdAt  DateTime @default(now())
+
+  @@index([playerId, createdAt])
+  @@index([playerId, problem, createdAt])
+  @@index([ipHash, createdAt])
+}
+
+/// When a solved problem should be solved again.
+model Review {
+  playerId String
+  player   Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  problem  String
+  stage    Int      @default(0)
+  slipped  Boolean  @default(false)
+  dueAt    DateTime
+  solvedAt DateTime @default(now())
+
+  @@id([playerId, problem])
+  @@index([playerId, dueAt])
+}
+
+/// How many Python runs were used on a day, shared by every server.
+model JudgeUsage {
+  day   String @id
+  count Int    @default(0)
+}
